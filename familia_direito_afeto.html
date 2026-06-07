@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Família, Direito e Afeto</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Lora:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --verde: #2d5a3d;
+    --verde-claro: #4a7c59;
+    --verde-menta: #e8f0ea;
+    --verde-sutil: #f0f5f1;
+    --areia: #f5f0e8;
+    --areia-escura: #e8dfd0;
+    --texto: #1a1a1a;
+    --texto-medio: #4a4a4a;
+    --texto-claro: #7a7a7a;
+    --branco: #ffffff;
+    --linha: #ddd;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; color: var(--texto); background: var(--branco); }
+
+  /* NAVBAR */
+  nav {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 40px; height: 68px;
+    background: var(--branco); border-bottom: 1px solid var(--linha);
+    position: sticky; top: 0; z-index: 100;
+  }
+  .logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+  .logo-icon {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: var(--verde);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; color: var(--branco);
+  }
+  .logo-text h1 { font-family: 'DM Sans', sans-serif; font-size: 16px; font-weight: 500; color: var(--texto); line-height: 1.2; }
+  .logo-text p { font-size: 11px; color: var(--texto-claro); }
+  .nav-links { display: flex; align-items: center; gap: 4px; }
+  .nav-links a {
+    padding: 6px 12px; font-size: 14px; color: var(--texto-medio);
+    text-decoration: none; border-radius: 6px; transition: all 0.2s;
+    position: relative;
+  }
+  .nav-links a:hover { color: var(--verde); }
+  .nav-links a.active { color: var(--texto); font-weight: 500; }
+  .nav-links a.active::after {
+    content: ''; position: absolute; bottom: -2px; left: 12px; right: 12px;
+    height: 2px; background: var(--texto); border-radius: 1px;
+  }
+  .nav-right { display: flex; align-items: center; gap: 8px; }
+  .search-box {
+    display: flex; align-items: center; gap: 6px;
+    border: 1px solid var(--linha); border-radius: 8px;
+    padding: 6px 12px; font-size: 13px; color: var(--texto-claro);
+    cursor: pointer; transition: border 0.2s;
+  }
+  .search-box:hover { border-color: var(--verde); }
+  .search-box svg { width: 14px; height: 14px; stroke: var(--texto-claro); }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, #f5f0e8 0%, #eef3ec 50%, #e8f0ea 100%);
+    padding: 0; overflow: hidden; position: relative;
+    display: grid; grid-template-columns: 1fr 380px;
+    min-height: 400px;
+  }
+  .hero-content { padding: 48px 40px; display: flex; flex-direction: column; justify-content: center; }
+  .badge {
+    display: inline-block; background: var(--verde); color: var(--branco);
+    font-size: 10px; font-weight: 500; letter-spacing: 1.2px; text-transform: uppercase;
+    padding: 4px 10px; border-radius: 4px; margin-bottom: 20px; width: fit-content;
+  }
+  .hero-title { font-family: 'Playfair Display', serif; font-size: 42px; font-weight: 700; line-height: 1.1; margin-bottom: 4px; }
+  .hero-title-italic { font-family: 'Playfair Display', serif; font-size: 52px; font-style: italic; font-weight: 600; color: var(--verde); margin-bottom: 8px; display: block; }
+  .hero-author { font-family: 'DM Sans', sans-serif; font-size: 18px; font-weight: 400; color: var(--texto-medio); margin-bottom: 20px; letter-spacing: 2px; }
+  .hero-author::before, .hero-author::after { content: '— '; }
+  .hero-desc { font-size: 14px; color: var(--texto-medio); line-height: 1.7; max-width: 480px; margin-bottom: 28px; }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--verde); color: var(--branco);
+    padding: 12px 24px; border-radius: 8px; font-size: 14px; font-weight: 500;
+    text-decoration: none; border: none; cursor: pointer; transition: background 0.2s;
+  }
+  .btn-primary:hover { background: var(--verde-claro); }
+  .btn-primary svg { width: 14px; height: 14px; stroke: currentColor; }
+
+  .hero-info-cards {
+    position: absolute; bottom: 28px; left: 40px;
+    display: flex; gap: 12px;
+  }
+  .info-card {
+    background: var(--verde); color: var(--branco);
+    border-radius: 10px; padding: 12px 16px;
+    display: flex; align-items: flex-start; gap: 10px; min-width: 140px;
+  }
+  .info-card svg { width: 16px; height: 16px; flex-shrink: 0; margin-top: 2px; }
+  .info-card-label { font-size: 10px; opacity: 0.75; margin-bottom: 2px; }
+  .info-card-val { font-size: 12px; font-weight: 500; line-height: 1.4; }
+
+  .hero-quote {
+    padding: 48px 32px; display: flex; align-items: center; justify-content: center;
+    background: rgba(255,255,255,0.4);
+  }
+  .quote-block { text-align: center; }
+  .quote-mark { font-family: 'Playfair Display', serif; font-size: 80px; color: var(--verde); line-height: 0.5; margin-bottom: 12px; display: block; opacity: 0.3; }
+  .quote-text { font-family: 'Playfair Display', serif; font-style: italic; font-size: 22px; color: var(--texto); line-height: 1.5; margin-bottom: 12px; }
+  .quote-source { font-size: 12px; color: var(--texto-claro); }
+
+  /* TEMAS */
+  .temas-bar {
+    display: grid; grid-template-columns: repeat(5, 1fr);
+    border-bottom: 1px solid var(--linha);
+  }
+  .tema-item {
+    display: flex; align-items: flex-start; gap: 12px;
+    padding: 24px 20px; border-right: 1px solid var(--linha);
+    cursor: pointer; transition: background 0.2s; text-decoration: none; color: inherit;
+  }
+  .tema-item:last-child { border-right: none; }
+  .tema-item:hover { background: var(--verde-sutil); }
+  .tema-icon-wrap {
+    width: 36px; height: 36px; border-radius: 8px;
+    background: var(--verde-menta); flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .tema-icon-wrap svg { width: 18px; height: 18px; stroke: var(--verde); }
+  .tema-nome { font-size: 14px; font-weight: 500; margin-bottom: 4px; }
+  .tema-desc { font-size: 12px; color: var(--texto-claro); line-height: 1.4; }
+
+  /* MAIN LAYOUT */
+  .main { display: grid; grid-template-columns: 1fr 320px; gap: 0; }
+
+  /* CONTEÚDO PRINCIPAL */
+  .conteudo { padding: 40px; border-right: 1px solid var(--linha); }
+
+  /* SOBRE A MÚSICA */
+  .section-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 24px; margin-bottom: 48px; }
+  .card-sobre {
+    background: var(--branco);
+    border: 1px solid var(--linha);
+    border-radius: 12px;
+    padding: 28px;
+  }
+  .card-sobre h3 {
+    font-size: 16px; font-weight: 600; margin-bottom: 14px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .card-sobre h3 svg { width: 18px; height: 18px; stroke: var(--verde); }
+  .card-sobre p { font-size: 13px; color: var(--texto-medio); line-height: 1.75; }
+  .card-trecho { background: var(--verde-sutil); border: 1px solid #c8dccb; }
+  .trecho-header { font-weight: 600; font-size: 14px; margin-bottom: 14px; display: flex; align-items: center; gap: 6px; }
+  .quote-mark-sm { font-family: 'Playfair Display', serif; font-size: 36px; color: var(--verde); line-height: 0.8; }
+  .trecho-letra { font-family: 'Lora', serif; font-style: italic; font-size: 13px; color: var(--texto-medio); line-height: 2; }
+  .trecho-fonte { font-size: 11px; color: var(--texto-claro); margin-top: 12px; }
+  .btn-outline {
+    display: inline-flex; align-items: center; gap: 6px;
+    border: 1px solid var(--texto); color: var(--texto);
+    padding: 10px 20px; border-radius: 8px; font-size: 13px; font-weight: 500;
+    text-decoration: none; cursor: pointer; background: none; transition: all 0.2s;
+    margin-top: 16px;
+  }
+  .btn-outline:hover { background: var(--texto); color: var(--branco); }
+
+  /* ANÁLISE - SEÇÕES */
+  .secao { margin-bottom: 44px; }
+  .secao-header { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; padding-bottom: 14px; border-bottom: 1px solid var(--linha); }
+  .secao-num { font-family: 'Playfair Display', serif; font-size: 32px; color: var(--areia-escura); font-weight: 700; line-height: 1; }
+  .secao-title { font-size: 18px; font-weight: 600; }
+  .secao p { font-size: 14px; color: var(--texto-medio); line-height: 1.85; margin-bottom: 14px; }
+  .secao p:last-child { margin-bottom: 0; }
+  .destaque-lei {
+    background: var(--verde-menta); border-left: 3px solid var(--verde);
+    padding: 14px 18px; border-radius: 0 8px 8px 0; margin: 16px 0;
+    font-size: 13px; color: var(--verde); font-weight: 500;
+  }
+
+  /* JURISPRUDÊNCIA */
+  .juris-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+  .juris-card {
+    border: 1px solid var(--linha); border-radius: 10px; padding: 16px 20px;
+    transition: border-color 0.2s; cursor: pointer;
+  }
+  .juris-card:hover { border-color: var(--verde); }
+  .juris-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+  .juris-tribunal {
+    background: var(--verde); color: var(--branco);
+    font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 4px; letter-spacing: 0.5px;
+  }
+  .juris-ref { font-size: 11px; color: var(--texto-claro); }
+  .juris-text { font-size: 13px; color: var(--texto-medio); line-height: 1.6; }
+
+  /* EXPLORE */
+  .explore-section { margin-top: 48px; padding-top: 32px; border-top: 1px solid var(--linha); }
+  .explore-section h2 { font-size: 20px; font-weight: 600; margin-bottom: 20px; }
+  .explore-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .explore-card { border-radius: 10px; overflow: hidden; border: 1px solid var(--linha); }
+  .explore-img {
+    height: 80px; display: flex; align-items: center; justify-content: center;
+    font-size: 28px;
+  }
+  .explore-img.leg { background: var(--areia); }
+  .explore-img.dou { background: #f0ece8; }
+  .explore-img.jur { background: var(--verde-menta); }
+  .explore-img.art { background: #f5ebe8; }
+  .explore-body { padding: 14px; }
+  .explore-body h4 { font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+  .explore-body p { font-size: 12px; color: var(--texto-claro); line-height: 1.5; margin-bottom: 10px; }
+  .explore-link { font-size: 12px; color: var(--verde); text-decoration: none; display: flex; align-items: center; gap: 4px; }
+  .explore-link:hover { text-decoration: underline; }
+
+  /* SIDEBAR */
+  .sidebar { padding: 40px 28px; }
+
+  /* NAVEGUE */
+  .sidebar-section { margin-bottom: 36px; }
+  .sidebar-title { font-size: 14px; font-weight: 600; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--linha); }
+  .nav-sidebar-list { list-style: none; }
+  .nav-sidebar-list li a {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 9px 0; font-size: 13px; color: var(--texto-medio);
+    text-decoration: none; border-bottom: 1px solid var(--linha);
+    transition: color 0.2s;
+  }
+  .nav-sidebar-list li a:hover { color: var(--verde); }
+  .nav-sidebar-list li a svg { width: 14px; height: 14px; stroke: var(--texto-claro); }
+  .nav-sidebar-list li a .nav-icon {
+    width: 16px; height: 16px; flex-shrink: 0; margin-right: 8px;
+  }
+  .nav-sidebar-list li a .left { display: flex; align-items: center; }
+
+  /* ARTIGOS DESTAQUE */
+  .artigo-card { display: flex; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--linha); }
+  .artigo-card:last-child { border-bottom: none; }
+  .artigo-img {
+    width: 56px; height: 56px; border-radius: 8px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center; font-size: 22px;
+  }
+  .artigo-img.a1 { background: var(--verde-menta); }
+  .artigo-img.a2 { background: var(--areia); }
+  .artigo-img.a3 { background: #f0ece8; }
+  .artigo-body {}
+  .artigo-body h4 { font-size: 13px; font-weight: 500; line-height: 1.4; margin-bottom: 4px; color: var(--texto); }
+  .artigo-body span { font-size: 11px; color: var(--texto-claro); }
+
+  /* NEWSLETTER */
+  .newsletter-box {
+    background: var(--verde-sutil); border: 1px solid #c8dccb;
+    border-radius: 12px; padding: 20px;
+  }
+  .newsletter-box h3 { font-size: 14px; font-weight: 600; margin-bottom: 8px; }
+  .newsletter-box p { font-size: 12px; color: var(--texto-claro); margin-bottom: 14px; }
+  .newsletter-form { display: flex; flex-direction: column; gap: 8px; }
+  .newsletter-form input {
+    border: 1px solid var(--linha); border-radius: 8px;
+    padding: 10px 14px; font-size: 13px; font-family: inherit;
+    outline: none; transition: border 0.2s;
+  }
+  .newsletter-form input:focus { border-color: var(--verde); }
+  .newsletter-form button {
+    background: var(--verde); color: var(--branco);
+    border: none; border-radius: 8px; padding: 10px;
+    font-size: 13px; font-weight: 500; cursor: pointer; transition: background 0.2s;
+    font-family: inherit;
+  }
+  .newsletter-form button:hover { background: var(--verde-claro); }
+
+  /* MODAL */
+  .modal-overlay {
+    display: none; position: fixed; inset: 0;
+    background: rgba(0,0,0,0.5); z-index: 200;
+    align-items: center; justify-content: center;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: var(--branco); border-radius: 16px;
+    padding: 40px; max-width: 680px; width: 90%;
+    max-height: 80vh; overflow-y: auto; position: relative;
+  }
+  .modal-close {
+    position: absolute; top: 16px; right: 16px;
+    background: none; border: none; cursor: pointer; font-size: 22px; color: var(--texto-claro);
+    line-height: 1;
+  }
+  .modal-close:hover { color: var(--texto); }
+  .modal h2 { font-family: 'Playfair Display', serif; font-size: 26px; margin-bottom: 20px; }
+  .modal p { font-size: 14px; color: var(--texto-medio); line-height: 1.8; margin-bottom: 14px; }
+  .modal h3 { font-size: 16px; font-weight: 600; margin: 20px 0 10px; }
+
+  /* FOOTER */
+  footer {
+    background: var(--verde); color: rgba(255,255,255,0.85);
+    text-align: center; padding: 20px;
+    font-size: 12px;
+  }
+  footer strong { color: var(--branco); }
+
+  /* SEARCH OVERLAY */
+  .search-overlay {
+    display: none; position: fixed; inset: 0;
+    background: rgba(0,0,0,0.4); z-index: 300;
+    align-items: flex-start; justify-content: center; padding-top: 80px;
+  }
+  .search-overlay.open { display: flex; }
+  .search-modal {
+    background: var(--branco); border-radius: 12px; width: 560px;
+    overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+  }
+  .search-input-wrap { display: flex; align-items: center; gap: 12px; padding: 16px 20px; border-bottom: 1px solid var(--linha); }
+  .search-input-wrap svg { width: 18px; height: 18px; stroke: var(--texto-claro); flex-shrink: 0; }
+  .search-input-wrap input { border: none; outline: none; font-size: 16px; flex: 1; font-family: inherit; color: var(--texto); }
+  .search-results { padding: 12px; max-height: 400px; overflow-y: auto; }
+  .search-result-item {
+    padding: 12px; border-radius: 8px; cursor: pointer; transition: background 0.15s;
+  }
+  .search-result-item:hover { background: var(--verde-sutil); }
+  .search-result-item h4 { font-size: 14px; font-weight: 500; margin-bottom: 4px; }
+  .search-result-item p { font-size: 12px; color: var(--texto-claro); }
+
+  @media (max-width: 900px) {
+    .main { grid-template-columns: 1fr; }
+    .sidebar { border-top: 1px solid var(--linha); }
+    .hero { grid-template-columns: 1fr; }
+    .hero-quote { display: none; }
+    .section-grid { grid-template-columns: 1fr; }
+    .explore-grid { grid-template-columns: repeat(2, 1fr); }
+    .temas-bar { grid-template-columns: repeat(2, 1fr); }
+    nav { padding: 0 16px; }
+    .nav-links { display: none; }
+    .conteudo { padding: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <a class="logo" href="#" onclick="closeAll()">
+    <div class="logo-icon">⚖</div>
+    <div class="logo-text">
+      <h1>Família, Direito e Afeto</h1>
+      <p>Direito de Família explicado com informação, ciência e humanidade.</p>
+    </div>
+  </a>
+  <div class="nav-links">
+    <a href="#" class="active" onclick="closeAll()">Início</a>
+    <a href="#sobre" onclick="scrollTo('sobre')">Sobre o Blog</a>
+    <a href="#analise" onclick="scrollTo('analise')">Análise</a>
+    <a href="#juris" onclick="scrollTo('juris')">Jurisprudência</a>
+    <a href="#legislacao" onclick="scrollTo('legislacao')">Legislação</a>
+    <a href="#contato" onclick="scrollTo('newsletter')">Contato</a>
+  </div>
+  <div class="nav-right">
+    <div class="search-box" onclick="openSearch()">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      Buscar...
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <div class="hero-content">
+    <span class="badge">Análise Jurídica</span>
+    <h2 class="hero-title">Análise Jurídica da Música</h2>
+    <span class="hero-title-italic">"Chuva de Arroz"</span>
+    <p class="hero-author" style="font-size:15px; letter-spacing:3px; color:var(--texto-medio);">Luan Santana</p>
+    <p class="hero-desc">Entenda como a letra da música retrata institutos do Direito de Família contemporâneo: afetividade, comunhão de vida, planejamento familiar e responsabilidades parentais à luz da legislação brasileira.</p>
+    <a class="btn-primary" href="#analise" onclick="scrollTo('analise')">
+      Ler análise completa
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </a>
+    <div class="hero-info-cards" style="position:static; margin-top:28px; display:flex; flex-wrap:wrap; gap:10px;">
+      <div class="info-card">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+        <div>
+          <div class="info-card-label">Lançamento</div>
+          <div class="info-card-val">2015 (Álbum Acústico)</div>
+        </div>
+      </div>
+      <div class="info-card" style="background:var(--verde-claro)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+        <div>
+          <div class="info-card-label">Composição</div>
+          <div class="info-card-val">Luan Santana e Dudu Borges</div>
+        </div>
+      </div>
+      <div class="info-card" style="background:#1a3d2a">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9H4.5a2.5 2.5 0 010-5H6"/><path d="M18 9h1.5a2.5 2.5 0 000-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0012 0V2z"/></svg>
+        <div>
+          <div class="info-card-label">Hit nacional</div>
+          <div class="info-card-val">#1 no Billboard Brasil Hot 100 Airplay</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-quote">
+    <div class="quote-block">
+      <span class="quote-mark">"</span>
+      <p class="quote-text">Eu só escolhi<br>ser feliz...<br>Imaginando<br>chuva de arroz<br>na gente.</p>
+      <p class="quote-source">– Chuva de Arroz</p>
+    </div>
+  </div>
+</section>
+
+<!-- TEMAS -->
+<div class="temas-bar">
+  <a class="tema-item" href="#afeto" onclick="openModal('afeto')">
+    <div class="tema-icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke="currentColor"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg></div>
+    <div>
+      <div class="tema-nome">Afeto e Eudemonismo</div>
+      <div class="tema-desc">A felicidade como finalidade da família.</div>
+    </div>
+  </a>
+  <a class="tema-item" href="#comunhao" onclick="openModal('comunhao')">
+    <div class="tema-icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke="currentColor"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg></div>
+    <div>
+      <div class="tema-nome">Comunhão de Vida</div>
+      <div class="tema-desc">Construção de um projeto em comum.</div>
+    </div>
+  </a>
+  <a class="tema-item" href="#poder" onclick="openModal('poder')">
+    <div class="tema-icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke="currentColor"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><polyline points="16 11 18 13 22 9"/></svg></div>
+    <div>
+      <div class="tema-nome">Poder Familiar</div>
+      <div class="tema-desc">Deveres e responsabilidades parentais.</div>
+    </div>
+  </a>
+  <a class="tema-item" href="#igualdade" onclick="openModal('igualdade')">
+    <div class="tema-icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke="currentColor"><path d="M10 15l5-5"/><path d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></div>
+    <div>
+      <div class="tema-nome">Igualdade e Dignidade</div>
+      <div class="tema-desc">Respeito, autonomia e proteção de direitos.</div>
+    </div>
+  </a>
+  <a class="tema-item" href="#legislacao" onclick="openModal('legislacao')">
+    <div class="tema-icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke="currentColor"><path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z"/><path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/></svg></div>
+    <div>
+      <div class="tema-nome">Legislação Aplicada</div>
+      <div class="tema-desc">Constituição Federal, Código Civil e ECA.</div>
+    </div>
+  </a>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+  <div class="conteudo">
+
+    <!-- SEÇÃO INTRO -->
+    <div class="section-grid" id="sobre">
+      <div class="card-sobre">
+        <h3>
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke="currentColor"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+          Sobre a Música "Chuva de Arroz"
+        </h3>
+        <p>A canção, interpretada por Luan Santana, celebra o amor, a escolha de compartilhar a vida e a projeção de um futuro juntos. Seus versos retratam elementos essenciais para a formação de uma família baseada no afeto, respeito e na construção de sonhos em comum.</p>
+        <button class="btn-outline" onclick="openModal('musica')">Conheça a letra e sua mensagem &nbsp;›</button>
+      </div>
+
+      <div class="card-sobre card-trecho">
+        <div class="trecho-header">
+          <span class="quote-mark-sm">"</span>
+          Trecho da Letra
+        </div>
+        <div class="trecho-letra">
+          Não mudei de cidade, não mudei de nada<br>
+          Só mudei você de lugar<br>
+          Nossa cidade, nosso telefone<br>
+          Nosso endereço, nosso lar<br>
+          ...<br>
+          Eu só escolhi ser feliz<br>
+          Imaginando chuva de arroz na gente.
+        </div>
+        <p class="trecho-fonte">– Chuva de Arroz – Luan Santana</p>
+      </div>
+
+      <div class="card-sobre">
+        <h3>
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke="currentColor"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+          Por que analisar uma música?
+        </h3>
+        <p>A arte comunica valores, comportamentos e expectativas sociais. A análise jurídica nos ajuda a compreender como esses conceitos estão protegidos pelo Direito e como se refletem na vida real.</p>
+        <button class="btn-primary" onclick="openModal('porque')" style="margin-top:16px; font-size:13px; padding:10px 18px;">Saiba mais</button>
+      </div>
+    </div>
+
+    <!-- ANÁLISE COMPLETA -->
+    <div id="analise">
+
+      <div class="secao">
+        <div class="secao-header">
+          <span class="secao-num">01</span>
+          <h2 class="secao-title">Introdução</h2>
+        </div>
+        <p>O presente trabalho propõe uma análise científica do Direito de Família brasileiro contemporâneo a partir da letra da música "Chuva de Arroz", interpretada por Luan Santana.</p>
+        <p>A obra artística não apenas retrata a celebração de um matrimônio, mas serve como objeto de estudo para a compreensão dos institutos jurídicos da comunhão de vida, do planejamento familiar e das responsabilidades decorrentes do poder familiar.</p>
+        <p>Através dessa correlação, busca-se evidenciar a transição do modelo patriarcal e hierarquizado para o modelo eudemonista, pautado na dignidade da pessoa humana e no afeto como elementos estruturantes da norma civilista.</p>
+      </div>
+
+      <div class="secao">
+        <div class="secao-header">
+          <span class="secao-num">02</span>
+          <h2 class="secao-title">Evolução do Direito de Família</h2>
+        </div>
+        <p>Historicamente, o Direito de Família brasileiro foi estruturado sob uma lógica estritamente patrimonialista e hierarquizada, tendo no Código Civil de 1916 seu maior expoente. Nesse período, a família era compreendida como uma unidade de produção e conservação de bens, centrada na figura do <em>pater familias</em>.</p>
+        <div class="destaque-lei">
+          ⚖ Art. 233, CC/1916 — A "chefia da sociedade conjugal" era exercida exclusivamente pelo marido, restando à mulher uma posição de subordinação jurídica e social.
+        </div>
+        <p>A ruptura desse modelo clássico ocorreu com a promulgação da Constituição Federal de 1988, que operou o que a doutrina de <strong>Paulo Lôbo</strong> denomina como "repersonalização do Direito Civil". O Artigo 226 consagrou a pluralidade das entidades familiares, reconhecendo a união estável e a família monoparental como núcleos protegidos pelo Estado.</p>
+        <div class="destaque-lei">
+          ⚖ Art. 227, §6º, CF/88 — Vedação expressa à discriminação entre filhos, estabelecendo que o vínculo familiar reside no afeto e na solidariedade, e não meramente em formalidades cartoriais.
+        </div>
+        <p>O Código Civil de 2002 consolidou esse processo de humanização ao incorporar a "comunhão plena de vida" (Art. 1.511) como a finalidade do casamento. Ao substituir o antigo poder marital pelo "poder familiar", exercido em igualdade de condições por ambos os pais, o legislador reafirmou a função social da família.</p>
+      </div>
+
+      <div class="secao">
+        <div class="secao-header">
+          <span class="secao-num">03</span>
+          <h2 class="secao-title">Análise Jurídica da Obra: do Afeto à Concretização do Vínculo</h2>
+        </div>
+        <p>A composição "Chuva de Arroz" oferece um terreno fértil para a análise da transição entre a autonomia individual e a formação de um núcleo familiar juridicamente tutelado. O gesto simbólico da "chuva de arroz diante da igreja" remete ao instituto do casamento religioso com efeitos civis, previsto no <strong>Artigo 1.515 do Código Civil</strong>.</p>
+        <p>A expressão "só escolhi ser feliz" sintetiza o <strong>Princípio do Eudemonismo</strong>, defendido por doutrinadores como <strong>Paulo Lôbo</strong> e <strong>Maria Berenice Dias</strong>, que posiciona a realização pessoal e o afeto como os verdadeiros nortes da proteção jurídica conferida à família contemporânea.</p>
+        <div class="destaque-lei">
+          ⚖ A projeção de "nossa cidade, nosso telefone, nosso endereço" materializa o conceito de planejamento familiar — Art. 1.565, §2º, CC/2002 — e a igualdade de direitos entre os cônjuges quanto à escolha do domicílio conjugal (Art. 1.569).
+        </div>
+        <p>A jurisprudência do STJ, através da tese do abandono afetivo (<strong>REsp 1.159.242/SP</strong>), reforça que a promessa de felicidade e cuidado contida na letra da música gera um dever jurídico de assistência que, se descumprido, pode ensejar responsabilidade civil.</p>
+        <p>Caso o projeto de vida venha a se findar, o Direito de Família atual, após a <strong>Emenda Constitucional 66/2010</strong>, não mais permite a análise de culpa pelo término. O divórcio direto (Art. 1.571, IV) e a partilha de bens com fixação de alimentos (Art. 1.694) garantem que o fim da conjugalidade não signifique o desamparo de nenhum dos membros.</p>
+      </div>
+
+      <div class="secao">
+        <div class="secao-header">
+          <span class="secao-num">04</span>
+          <h2 class="secao-title">Direitos e Deveres no Código Civil</h2>
+        </div>
+        <p>O Código Civil de 2002 atua como o arcabouço normativo que dá suporte jurídico aos sentimentos narrados em "Chuva de Arroz". O <strong>Artigo 1.511</strong> inaugura o Direito Matrimonial estabelecendo que o casamento implica uma comunhão plena, fundada na igualdade.</p>
+        <div class="destaque-lei">
+          ⚖ Art. 1.566, CC/2002 — Deveres recíprocos: fidelidade, vida em comum no domicílio conjugal, mútua assistência, sustento, guarda e educação dos filhos, além do respeito e consideração mútuos.
+        </div>
+        <p>A menção ao "apartamento" na canção nos remete ao regime de bens. Conforme o <strong>Art. 1.639</strong>, vigora no Brasil a autonomia privada. Na ausência de pacto antenupcial, aplica-se o regime da <strong>Comunhão Parcial de Bens (Art. 1.658)</strong>, no qual todos os bens adquiridos onerosamente na constância da união pertencem a ambos em partes iguais.</p>
+        <p>A legislação brasileira estende a proteção para além do casamento formal, reconhecendo a união estável no <strong>art. 1.723 do Código Civil</strong>. Os Temas 498 e 809 do STF consolidam, respectivamente, o reconhecimento da pluralidade das entidades familiares e a equiparação sucessória entre cônjuges e companheiros.</p>
+      </div>
+
+      <!-- JURISPRUDÊNCIA -->
+      <div class="secao" id="juris">
+        <div class="secao-header">
+          <span class="secao-num">05</span>
+          <h2 class="secao-title">Jurisprudência dos Tribunais Brasileiros</h2>
+        </div>
+        <p style="margin-bottom:20px;">A jurisprudência pátria tem consolidado o entendimento de que o afeto é elemento essencial para o reconhecimento das entidades familiares. Confira os principais entendimentos:</p>
+        <div class="juris-grid">
+          <div class="juris-card">
+            <div class="juris-header">
+              <span class="juris-tribunal">TJBA</span>
+              <span class="juris-ref">Ap. Cível 0527136-72.2015.8.05.0001</span>
+            </div>
+            <p class="juris-text">Exige prova concreta da convivência com finalidade familiar; sem lastro probatório suficiente, não se reconhece união estável post mortem. A configuração depende de demonstração segura da convivência pública, contínua, duradoura e voltada à constituição de família.</p>
+          </div>
+          <div class="juris-card">
+            <div class="juris-header">
+              <span class="juris-tribunal">TJSP</span>
+              <span class="juris-ref">Ap. Cível 1000924-89.2017.8.26.0004</span>
+            </div>
+            <p class="juris-text">O reconhecimento da união estável depende da comprovação de convivência duradoura, pública e contínua, com objetivo de constituição familiar. Prova documental e mensagens eletrônicas podem demonstrar o vínculo; mero namoro não basta.</p>
+          </div>
+          <div class="juris-card">
+            <div class="juris-header">
+              <span class="juris-tribunal">TJRJ</span>
+              <span class="juris-ref">Ap. Cível 0002790-98.2016.8.19.0063</span>
+            </div>
+            <p class="juris-text">A existência de casamento formalmente válido não impede o reconhecimento da união estável se demonstrada a separação de fato, e comprovada convivência pública, contínua e duradoura com objetivo familiar.</p>
+          </div>
+          <div class="juris-card">
+            <div class="juris-header">
+              <span class="juris-tribunal">TJMG</span>
+              <span class="juris-ref">Ap. Cível 1.0000.22.076373-4/001</span>
+            </div>
+            <p class="juris-text">Comprovada relação moral pública e notória antes do casamento, deve-se reconhecer a união estável, com repercussão na partilha dos bens adquiridos mediante comunhão de esforços.</p>
+          </div>
+          <div class="juris-card">
+            <div class="juris-header">
+              <span class="juris-tribunal">TJMT</span>
+              <span class="juris-ref">Ap. Cível 10190005720238110041 — jan. 2026</span>
+            </div>
+            <p class="juris-text">Comprovados coabitação, publicidade e <em>animus familiae</em>, reconhece-se a união estável; os instrumentos de trabalho adquiridos onerosamente durante a convivência podem ser partilhados se demonstrado esforço comum.</p>
+          </div>
+          <div class="juris-card">
+            <div class="juris-header">
+              <span class="juris-tribunal">TJDF</span>
+              <span class="juris-ref">Informativo de Jurisprudência n. 368</span>
+            </div>
+            <p class="juris-text">Na dissolução de união estável, aplica-se, em regra, o regime da comunhão parcial de bens. As dívidas contraídas durante a convivência podem comprometer o patrimônio comum, salvo prova de que não reverteram em benefício da família.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- CONCLUSÃO -->
+      <div class="secao">
+        <div class="secao-header">
+          <span class="secao-num">06</span>
+          <h2 class="secao-title">Conclusão</h2>
+        </div>
+        <p>A análise da música "Chuva de Arroz" evidencia que o Direito de Família brasileiro contemporâneo deixou de se orientar por uma lógica estritamente patrimonial e formalista para privilegiar a <strong>dignidade da pessoa humana</strong>, a <strong>igualdade</strong> entre os integrantes da família, o <strong>afeto</strong> e a <strong>comunhão de vida</strong> como elementos centrais da tutela jurídica.</p>
+        <p>A doutrina, a legislação civil e a jurisprudência caminham no mesmo sentido ao reconhecer múltiplas conformações familiares e ao assegurar efeitos pessoais e patrimoniais às relações afetivas efetivamente constituídas.</p>
+        <p>Desse modo, a obra musical funciona como instrumento ilustrativo da transformação do Direito de Família em um sistema mais humano, inclusivo e funcional, no qual a proteção jurídica incide sobre vínculos reais de cuidado, assistência e responsabilidade.</p>
+        <div class="destaque-lei">
+          ✍ Trabalho apresentado à disciplina Direito de Família da Faculdade de Direito da Universidade Católica do Salvador – UCSal, 2026.1 | Prof. Dra. Teresa Cristina Ferreira de Oliveira.
+        </div>
+      </div>
+
+    </div><!-- /analise -->
+
+    <!-- EXPLORE -->
+    <div class="explore-section">
+      <h2>Explore nossos conteúdos</h2>
+      <div class="explore-grid">
+        <div class="explore-card">
+          <div class="explore-img leg">⚖</div>
+          <div class="explore-body">
+            <h4>Legislação</h4>
+            <p>Normas e dispositivos que regem o Direito de Família no Brasil.</p>
+            <a class="explore-link" href="#" onclick="openModal('legislacaoConteudo')">Acessar →</a>
+          </div>
+        </div>
+        <div class="explore-card">
+          <div class="explore-img dou">📚</div>
+          <div class="explore-body">
+            <h4>Doutrina</h4>
+            <p>Autores e estudos que fundamentam nossa análise.</p>
+            <a class="explore-link" href="#" onclick="openModal('doutrina')">Acessar →</a>
+          </div>
+        </div>
+        <div class="explore-card">
+          <div class="explore-img jur">🏛</div>
+          <div class="explore-body">
+            <h4>Jurisprudência</h4>
+            <p>Decisões dos tribunais sobre temas relevantes da área.</p>
+            <a class="explore-link" href="#juris" onclick="scrollTo('juris')">Acessar →</a>
+          </div>
+        </div>
+        <div class="explore-card">
+          <div class="explore-img art">📝</div>
+          <div class="explore-body">
+            <h4>Artigos e Análises</h4>
+            <p>Conteúdos exclusivos sobre família, afetividade e direitos.</p>
+            <a class="explore-link" href="#analise" onclick="scrollTo('analise')">Acessar →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /conteudo -->
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+
+    <div class="sidebar-section">
+      <div class="sidebar-title">Navegue pelos temas</div>
+      <ul class="nav-sidebar-list">
+        <li><a href="#analise" onclick="scrollTo('analise')"><span class="left">🎵 Análise Jurídica da Música</span><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></a></li>
+        <li><a href="#sobre"><span class="left">⚖ Direito de Família</span><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></a></li>
+        <li><a href="#" onclick="openModal('casamento')"><span class="left">💍 Casamento e União Estável</span><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></a></li>
+        <li><a href="#" onclick="openModal('planejamento')"><span class="left">🏠 Planejamento Familiar</span><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></a></li>
+        <li><a href="#" onclick="openModal('poder')"><span class="left">👨‍👩‍👧 Poder Familiar e Filiação</span><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></a></li>
+        <li><a href="#" onclick="openModal('responsabilidades')"><span class="left">🤝 Responsabilidades Parentais</span><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></a></li>
+        <li><a href="#juris" onclick="scrollTo('juris')"><span class="left">📋 Legislação e Jurisprudência</span><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></a></li>
+      </ul>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-title">Artigos em destaque</div>
+      <div class="artigo-card">
+        <div class="artigo-img a1">⚖</div>
+        <div class="artigo-body">
+          <h4>Da "Chuva de Arroz" ao Direito: a comunhão de vida no Código Civil</h4>
+          <span>5 min de leitura</span>
+        </div>
+      </div>
+      <div class="artigo-card">
+        <div class="artigo-img a2">💛</div>
+        <div class="artigo-body">
+          <h4>Afeto como princípio jurídico: uma análise à luz da Constituição de 1988</h4>
+          <span>6 min de leitura</span>
+        </div>
+      </div>
+      <div class="artigo-card">
+        <div class="artigo-img a3">🏠</div>
+        <div class="artigo-body">
+          <h4>Planejamento familiar e dignidade: escolhas que o Direito protege</h4>
+          <span>7 min de leitura</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="sidebar-section" id="newsletter">
+      <div class="newsletter-box">
+        <h3>Receba novidades</h3>
+        <p>Assine nossa newsletter e receba conteúdos exclusivos em seu e-mail.</p>
+        <div class="newsletter-form">
+          <input type="email" id="emailInput" placeholder="Seu melhor e-mail">
+          <button onclick="assinar()">Assinar</button>
+        </div>
+        <p id="newsletter-ok" style="display:none; font-size:12px; color:var(--verde); margin-top:8px;">✓ Inscrito com sucesso! Obrigado.</p>
+      </div>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-title">Autores do Trabalho</div>
+      <div style="font-size:12px; color:var(--texto-claro); line-height:2;">
+        Alice Marotta da Silva<br>
+        Anna Julia Fagundes Silva<br>
+        Marina Raiza Fagundes Novais<br>
+        Monalisa Nunes do Carmo Silva<br>
+        Rafael César Lopes de Oliveira<br>
+        Sara Noemi Moura da Paixão
+      </div>
+      <div style="margin-top:10px; font-size:12px; color:var(--texto-claro);">
+        UCSal – Faculdade de Direito, 2026.1<br>
+        Prof. Dra. Teresa Cristina Ferreira de Oliveira
+      </div>
+    </div>
+
+  </div><!-- /sidebar -->
+</div><!-- /main -->
+
+<!-- FOOTER -->
+<footer>
+  <strong>Família, Direito e Afeto</strong> — Direito de Família explicado com informação, ciência e humanidade.<br>
+  Trabalho acadêmico — UCSal Faculdade de Direito, Salvador-BA, 2026.1
+</footer>
+
+<!-- SEARCH OVERLAY -->
+<div class="search-overlay" id="searchOverlay" onclick="closeSearch(event)">
+  <div class="search-modal" onclick="event.stopPropagation()">
+    <div class="search-input-wrap">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <input type="text" id="searchInput" placeholder="Buscar no blog..." oninput="buscar(this.value)" autofocus>
+      <button onclick="closeSearch()" style="background:none;border:none;cursor:pointer;font-size:18px;color:var(--texto-claro);">✕</button>
+    </div>
+    <div class="search-results" id="searchResults">
+      <div class="search-result-item" onclick="goTo('analise')"><h4>Análise Jurídica da Música</h4><p>Correlação entre a letra e os institutos do Direito de Família</p></div>
+      <div class="search-result-item" onclick="goTo('juris')"><h4>Jurisprudência</h4><p>Entendimentos de TJBA, TJSP, TJRJ, TJMG, TJMT e outros</p></div>
+      <div class="search-result-item" onclick="openModal('casamento')"><h4>Casamento e União Estável</h4><p>Art. 1.511, 1.515, 1.723 do Código Civil</p></div>
+      <div class="search-result-item" onclick="openModal('afeto')"><h4>Princípio do Eudemonismo</h4><p>Afeto como elemento estruturante do Direito de Família</p></div>
+      <div class="search-result-item" onclick="openModal('planejamento')"><h4>Planejamento Familiar</h4><p>Art. 1.565, §2º — Domicílio conjugal e igualdade entre cônjuges</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAIS -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+  <div class="modal" onclick="event.stopPropagation()">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<script>
+const modais = {
+  afeto: {
+    titulo: 'Afeto e Eudemonismo no Direito de Família',
+    corpo: `
+      <p>O conceito de <strong>"família eudemonista"</strong> ganhou força na doutrina contemporânea, especialmente nas obras de <strong>Maria Berenice Dias</strong>. Esse conceito define a família como um espaço de busca pela felicidade e realização pessoal.</p>
+      <p>Essa perspectiva dialoga diretamente com a premissa da canção "Chuva de Arroz", onde a união é celebrada sob a égide da escolha subjetiva ("eu só escolhi ser feliz").</p>
+      <p>O afeto, outrora relegado ao campo dos sentimentos irrelevantes para o Direito, ascendeu ao status de <strong>princípio jurídico estruturante</strong>, servindo como base para o reconhecimento de novas formas de parentesco, como a parentalidade socioafetiva, e para a imposição de deveres de cuidado que ultrapassam a esfera financeira.</p>
+    `
+  },
+  comunhao: {
+    titulo: 'Comunhão de Vida — Art. 1.511, CC/2002',
+    corpo: `
+      <p>O Artigo 1.511 do Código Civil inaugura o Direito Matrimonial estabelecendo que <em>"o casamento estabelece comunhão plena de vida, com base na igualdade de direitos e deveres dos cônjuges"</em>.</p>
+      <p>Esse dispositivo é a âncora normativa de toda a análise da música "Chuva de Arroz". A letra traduz essa comunhão ao projetar um futuro compartilhado: mesma cidade, mesmo endereço, mesmo telefone — elementos que juridicamente constroem o domicílio conjugal (Art. 1.569).</p>
+      <p>A doutrina de Flávio Tartuce observa que a "comunhão plena" não é apenas patrimonial, mas existencial: envolve projetos, sonhos, decisões e responsabilidades compartilhadas.</p>
+    `
+  },
+  poder: {
+    titulo: 'Poder Familiar — Art. 1.630, CC/2002',
+    corpo: `
+      <p>Mesmo que a canção não mencione filhos explicitamente, a constituição de uma nova família atrai o <strong>Princípio da Proteção Integral</strong> e o <strong>Poder Familiar (Art. 1.630)</strong>.</p>
+      <p>O Código Civil de 2002 substituiu o antigo "pátrio poder" pelo "poder familiar", exercido em igualdade de condições por ambos os pais — reflexo direto da igualdade constitucional entre homem e mulher (Art. 5º, I, CF/88).</p>
+      <p>A jurisprudência do STJ, através da tese do <strong>abandono afetivo (REsp 1.159.242/SP)</strong>, reforça que a promessa de felicidade e cuidado gera um dever jurídico de assistência que, se descumprido, pode ensejar responsabilidade civil.</p>
+    `
+  },
+  igualdade: {
+    titulo: 'Igualdade e Dignidade na Família Contemporânea',
+    corpo: `
+      <p>A Constituição Federal de 1988 operou uma revolução axiológica no Direito de Família ao consolidar o <strong>princípio da igualdade entre os cônjuges</strong> e vedar terminantemente a discriminação entre filhos (Art. 227, §6º).</p>
+      <p>O modelo anterior, centrado na figura do <em>pater familias</em> do Código Civil de 1916, foi substituído por um sistema no qual a dignidade da pessoa humana é o valor supremo que orienta todas as relações familiares.</p>
+      <p>Essa transformação reflete-se na letra da música: a escolha de vida em comum como projeto igualitário, sem hierarquia, fundado no afeto recíproco e no respeito mútuo.</p>
+    `
+  },
+  legislacao: {
+    titulo: 'Legislação Aplicada — Principais Dispositivos',
+    corpo: `
+      <h3>Constituição Federal de 1988</h3>
+      <p>• Art. 226 — Pluralidade das entidades familiares<br>• Art. 227, §6º — Vedação à discriminação entre filhos<br>• Art. 5º, I — Igualdade entre homem e mulher</p>
+      <h3>Código Civil de 2002</h3>
+      <p>• Art. 1.511 — Comunhão plena de vida<br>• Art. 1.515 — Casamento religioso com efeitos civis<br>• Art. 1.565, §2º — Planejamento familiar<br>• Art. 1.566 — Deveres dos cônjuges<br>• Art. 1.569 — Domicílio conjugal<br>• Art. 1.571, IV — Divórcio direto<br>• Art. 1.630 — Poder familiar<br>• Art. 1.639 — Regime de bens<br>• Art. 1.658 — Comunhão parcial de bens<br>• Art. 1.694 — Alimentos<br>• Art. 1.723 — União estável</p>
+      <h3>Emenda Constitucional</h3>
+      <p>• EC 66/2010 — Divórcio direto sem análise de culpa</p>
+      <h3>STF — Repercussão Geral</h3>
+      <p>• Tema 498 — Pluralidade das entidades familiares<br>• Tema 809 — Equiparação sucessória cônjuge/companheiro</p>
+    `
+  },
+  musica: {
+    titulo: 'Sobre a Música "Chuva de Arroz"',
+    corpo: `
+      <p><strong>Chuva de Arroz</strong> é uma canção interpretada por Luan Santana, composta por ele em parceria com Dudu Borges, lançada em 2015 no Álbum Acústico. A música alcançou o #1 no Billboard Brasil Hot 100 Airplay.</p>
+      <p>A letra celebra o amor, a escolha de compartilhar a vida e a projeção de um futuro juntos. Seus versos retratam elementos essenciais para a formação de uma família baseada no afeto, respeito e na construção de sonhos em comum.</p>
+      <h3>Trecho da Letra</h3>
+      <p style="font-family:'Lora',serif; font-style:italic; background:var(--verde-sutil); padding:16px; border-radius:8px; line-height:2;">
+        Não mudei de cidade, não mudei de nada<br>
+        Só mudei você de lugar<br>
+        Nossa cidade, nosso telefone<br>
+        Nosso endereço, nosso lar<br>
+        ...<br>
+        Eu só escolhi ser feliz<br>
+        Imaginando chuva de arroz na gente.
+      </p>
+      <p>A análise jurídica desta obra evidencia como a arte popular reflete e comunica valores que o ordenamento jurídico brasileiro já reconhece e protege.</p>
+    `
+  },
+  casamento: {
+    titulo: 'Casamento e União Estável no Direito Brasileiro',
+    corpo: `
+      <p>O <strong>casamento</strong>, previsto no Art. 1.511 do CC/2002, estabelece comunhão plena de vida baseada na igualdade. Pode ser civil (Art. 1.512) ou religioso com efeitos civis (Art. 1.515).</p>
+      <p>A <strong>união estável</strong>, reconhecida no Art. 1.723, é a convivência pública, contínua e duradoura estabelecida com o objetivo de constituir família. Confere aos companheiros deveres de assistência recíproca e direitos patrimoniais equivalentes.</p>
+      <p>O STF, nos Temas 498 e 809, consolidou o reconhecimento da pluralidade das entidades familiares e equiparou cônjuges e companheiros para fins sucessórios.</p>
+      <h3>Requisitos da União Estável (jurisprudência consolidada)</h3>
+      <p>• Convivência pública<br>• Continuidade e durabilidade<br>• Objetivo de constituir família<br>• Assistência recíproca comprovada</p>
+    `
+  },
+  planejamento: {
+    titulo: 'Planejamento Familiar — Art. 1.565, §2º, CC/2002',
+    corpo: `
+      <p>O planejamento familiar é um direito constitucional (Art. 226, §7º, CF/88) e civil (Art. 1.565, §2º, CC/2002). Ele engloba decisões sobre prole, domicílio, estilo de vida e organização patrimonial do casal.</p>
+      <p>Na música, a projeção de "nossa cidade, nosso telefone, nosso endereço, nosso lar" é a expressão mais literal desse instituto: o casal delibera conjuntamente sobre onde e como viverão.</p>
+      <p>Quanto ao <strong>domicílio conjugal</strong> (Art. 1.569), a escolha é realizada de forma consensual, rompendo com a antiga regra do CC/1916 que submetia a mulher ao domicílio imposto pelo marido.</p>
+      <p>O regime de bens complementa esse planejamento. Na ausência de pacto antenupcial, aplica-se a <strong>Comunhão Parcial (Art. 1.658)</strong>, garantindo que o apartamento e demais bens adquiridos na constância da união pertençam igualmente a ambos.</p>
+    `
+  },
+  responsabilidades: {
+    titulo: 'Responsabilidades Parentais no Direito de Família',
+    corpo: `
+      <p>O <strong>poder familiar</strong> (Arts. 1.630 a 1.638, CC/2002) compreende o conjunto de direitos e deveres exercidos pelos pais em relação aos filhos menores. É exercido em igualdade de condições por ambos os genitores.</p>
+      <p>Os deveres incluem criação, educação, companhia, guarda e administração dos bens dos filhos. O descumprimento pode acarretar responsabilidade civil por <strong>abandono afetivo</strong>, conforme o STJ (REsp 1.159.242/SP).</p>
+      <p>O <strong>ECA (Lei 8.069/90)</strong> complementa essa proteção, assegurando à criança e ao adolescente o direito à convivência familiar e à proteção integral do Estado, da família e da sociedade.</p>
+    `
+  },
+  porque: {
+    titulo: 'Por que analisar uma música juridicamente?',
+    corpo: `
+      <p>A arte comunica valores, comportamentos e expectativas sociais de forma direta e acessível. Músicas populares refletem — e por vezes moldam — percepções coletivas sobre família, amor, relacionamentos e direitos.</p>
+      <p>A análise jurídica de obras artísticas é uma ferramenta didática valiosa. Ela permite compreender como conceitos abstratos do Direito se manifestam na experiência cotidiana das pessoas, tornando o conhecimento jurídico mais acessível.</p>
+      <p>No caso de "Chuva de Arroz", a letra expressa, de forma poética, institutos precisamente regulados pelo Código Civil: comunhão de vida, planejamento familiar, domicílio conjugal, regime de bens e poder familiar.</p>
+      <p>Esse método dialoga com a tradição da <strong>Law and Literature</strong>, que utiliza a literatura e a arte como fontes para a reflexão jurídica, humanizando o estudo do Direito.</p>
+    `
+  },
+  doutrina: {
+    titulo: 'Doutrina — Autores Fundamentais',
+    corpo: `
+      <h3>Paulo Lôbo</h3>
+      <p>Criador do conceito de "repersonalização do Direito Civil". Defende que o Direito de Família deve centrar-se na pessoa humana, e não no patrimônio. Sua obra é referência para a compreensão do Princípio do Eudemonismo.</p>
+      <h3>Maria Berenice Dias</h3>
+      <p>Uma das maiores especialistas em Direito de Família no Brasil. Desenvolveu o conceito de "família eudemonista" e é referência nos estudos sobre afetividade, diversidade familiar e direitos LGBTQIA+.</p>
+      <h3>Flávio Tartuce</h3>
+      <p>Doutrinador de Direito Civil com vasta produção sobre Direito de Família e obrigações. Observa que os deveres conjugais do Art. 1.566 possuem natureza jurídica e podem influenciar decisões de guarda e alimentos.</p>
+      <h3>STJ — Ministra Nancy Andrighi</h3>
+      <p>Relatora do REsp 1.159.242/SP (abandono afetivo), decisão paradigmática que reconheceu a responsabilidade civil por descumprimento do dever de cuidado.</p>
+    `
+  },
+  legislacaoConteudo: {
+    titulo: 'Legislação — Normas do Direito de Família Brasileiro',
+    corpo: `
+      <p>O Direito de Família brasileiro é regido principalmente pelos seguintes instrumentos normativos:</p>
+      <h3>Constituição Federal de 1988</h3>
+      <p>Fundamento maior. Os arts. 226 a 230 estabelecem a proteção constitucional à família, com reconhecimento do casamento, união estável e família monoparental, além dos princípios da igualdade, dignidade e proteção integral da criança.</p>
+      <h3>Código Civil de 2002 (Lei 10.406/2002)</h3>
+      <p>Regula detalhadamente o casamento (Arts. 1.511–1.590), a união estável (Arts. 1.723–1.727), o regime de bens (Arts. 1.639–1.688), o poder familiar (Arts. 1.630–1.638) e os alimentos (Arts. 1.694–1.710).</p>
+      <h3>ECA — Estatuto da Criança e do Adolescente (Lei 8.069/1990)</h3>
+      <p>Dispõe sobre a proteção integral da criança e do adolescente, incluindo direito à convivência familiar.</p>
+      <h3>Emenda Constitucional 66/2010</h3>
+      <p>Instituiu o divórcio direto, eliminando a necessidade de prévia separação judicial e a análise de culpa pelo término do casamento.</p>
+    `
+  }
+};
+
+function openModal(id) {
+  const m = modais[id];
+  if (!m) return;
+  document.getElementById('modalContent').innerHTML = `<h2>${m.titulo}</h2>${m.corpo}`;
+  document.getElementById('modalOverlay').classList.add('open');
+}
+function closeModal(e) {
+  if (!e || e.target === document.getElementById('modalOverlay')) {
+    document.getElementById('modalOverlay').classList.remove('open');
+  }
+}
+function openSearch() {
+  document.getElementById('searchOverlay').classList.add('open');
+  setTimeout(() => document.getElementById('searchInput').focus(), 100);
+}
+function closeSearch(e) {
+  if (!e || e.target === document.getElementById('searchOverlay')) {
+    document.getElementById('searchOverlay').classList.remove('open');
+    document.getElementById('searchInput').value = '';
+    resetSearch();
+  }
+}
+function resetSearch() {
+  document.getElementById('searchResults').innerHTML = `
+    <div class="search-result-item" onclick="goTo('analise')"><h4>Análise Jurídica da Música</h4><p>Correlação entre a letra e os institutos do Direito de Família</p></div>
+    <div class="search-result-item" onclick="goTo('juris')"><h4>Jurisprudência</h4><p>Entendimentos de TJBA, TJSP, TJRJ, TJMG, TJMT e outros</p></div>
+    <div class="search-result-item" onclick="openModal('casamento');closeSearch()"><h4>Casamento e União Estável</h4><p>Art. 1.511, 1.515, 1.723 do Código Civil</p></div>
+    <div class="search-result-item" onclick="openModal('afeto');closeSearch()"><h4>Princípio do Eudemonismo</h4><p>Afeto como elemento estruturante do Direito de Família</p></div>
+    <div class="search-result-item" onclick="openModal('planejamento');closeSearch()"><h4>Planejamento Familiar</h4><p>Art. 1.565, §2º — Domicílio conjugal e igualdade entre cônjuges</p></div>
+  `;
+}
+function buscar(q) {
+  if (!q.trim()) { resetSearch(); return; }
+  const items = Object.entries(modais).filter(([k, v]) =>
+    v.titulo.toLowerCase().includes(q.toLowerCase()) ||
+    v.corpo.toLowerCase().includes(q.toLowerCase())
+  );
+  const res = document.getElementById('searchResults');
+  if (!items.length) {
+    res.innerHTML = '<div style="padding:20px;text-align:center;color:var(--texto-claro);font-size:13px;">Nenhum resultado encontrado.</div>';
+    return;
+  }
+  res.innerHTML = items.map(([k, v]) => `
+    <div class="search-result-item" onclick="openModal('${k}');closeSearch()">
+      <h4>${v.titulo}</h4>
+      <p>${v.corpo.replace(/<[^>]+>/g, '').slice(0, 80)}...</p>
+    </div>
+  `).join('');
+}
+function scrollTo(id) {
+  document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+function goTo(id) {
+  closeSearch();
+  setTimeout(() => scrollTo(id), 300);
+}
+function closeAll() {}
+function assinar() {
+  const v = document.getElementById('emailInput').value;
+  if (v && v.includes('@')) {
+    document.getElementById('newsletter-ok').style.display = 'block';
+    document.getElementById('emailInput').value = '';
+    document.getElementById('emailInput').style.display = 'none';
+    document.querySelector('.newsletter-form button').style.display = 'none';
+  } else {
+    document.getElementById('emailInput').style.borderColor = '#c0392b';
+    setTimeout(() => document.getElementById('emailInput').style.borderColor = '', 1500);
+  }
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeModal(); closeSearch(); } });
+</script>
+</body>
+</html>
